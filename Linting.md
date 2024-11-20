@@ -12,6 +12,7 @@ We sometimes alse choose linting tools that are not covered by Scientific Python
 
 The following linting tools categorise their rules, which allows use to easily choose which types of rules we want to opt-in or opt-out:
 
+- [repo-review (Scientific Python plugin)](https://github.com/scientific-python/cookie#sp-repo-review)
 - [Ruff](https://docs.astral.sh/ruff/rules/)
 - [MyPy](https://mypy.readthedocs.io/en/stable/error_code_list.html)
 - [Numpydoc](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks)
@@ -22,17 +23,45 @@ All of this - selecting all rules AND opting-out of specific ones - is achieved 
 
 ## How to apply all rules
 
+### Repo Review (SP)
+All rules are run by default.
+
 ### Ruff
 
 WIP 🚧
+
+```
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "ALL",
+]
+```
 
 ### MyPy
 
 WIP 🚧
 
+```
+[tool.mypy]
+strict = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+warn_unreachable = true
+```
+
 ### Numpydoc
 
 WIP 🚧
+
+```
+[tool.numpydoc_validation]
+checks = [
+    "all",  # run all tests.
+     # Any rule following "all" will be excluded from checks
+]
+```
 
 ## Rules that we opt-out for all repositories
 
@@ -65,3 +94,5 @@ WIP 🚧
 ### Numpydoc
 
 WIP 🚧
+
+***
