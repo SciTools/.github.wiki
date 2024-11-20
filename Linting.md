@@ -55,44 +55,142 @@ checks = [
 ]
 ```
 
-## Rules that we opt-out for all repositories
+## Rules that we opt-out for **all** repositories
 
 _Please summarise any useful team discussions when listing each of these rules._
 
 ### Repo-review (SP)
 
-WIP 🚧
+- [`PC180`](https://learn.scientific-python.org/development/guides/style/#PC180) - not possible to run on the hardware used by the majority of our developers. Might change in future!
 
 ### Ruff
 
-WIP 🚧
+- [`COM812`](https://docs.astral.sh/ruff/rules/#flake8-commas-com) 
+- [`COM819`](https://docs.astral.sh/ruff/rules/#flake8-commas-com)
+- [`ISC001`](https://docs.astral.sh/ruff/rules/single-line-implicit-string-concatenation/)
+  NOTE: This rule may cause conflicts when used with `ruff format`.
 
 ### MyPy
 
-WIP 🚧
+TBD
 
 ### Numpydoc
 
-WIP 🚧
+- [`GL01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - a chosen house-style
+- [`GL02`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - a chosen house-style
+- [`GL03`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - we benefit from more flexibility in formatting
+- [`SA01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our docstrings need to be this detailed
+- [`ES01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our docstrings need to be this detailed
+- [`EX01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our docstrings need to be this detailed
+- [`YD01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our operations are appropriate for mention of yield
 
-## Rules that we opt-out in specific repositories
+## Rules that we opt-out in **some** repositories
 
 _Please summarise any useful team discussions when listing each of these rules._
 
 ### Repo-review (SP)
 
-WIP 🚧
+TBD
 
 ### Ruff
 
-WIP 🚧
+TBD
 
 ### MyPy
 
-WIP 🚧
+TBD
 
 ### Numpydoc
 
-WIP 🚧
+TBD
+
+## Temporary opt-out rules
+
+**Should be separated from the permanent opt-outs with a `# TODO:` comment.** E.g.
+
+```
+[tool.ruff.lint]
+ignore = [
+    "AAA111",
+    "BBB222",
+
+    # TODO: exceptions that still need investigating are below. Might be fixable, or might become permanent (above):
+    "YYY999",
+    "ZZZ000",
+    ]
+```
+
+## Comments
+
+Please use comments to give as much info as possible to your fellow developers. E.g.
+
+```
+[tool.ruff.lint]
+ignore = [
+    # flake8-commas (COM)
+    # https://docs.astral.sh/ruff/rules/#flake8-commas-com
+    "COM812",  # Trailing comma missing.
+    "COM819",  # Trailing comma prohibited.
+
+    # flake8-implicit-str-concat (ISC)
+    # https://docs.astral.sh/ruff/rules/single-line-implicit-string-concatenation/
+    # NOTE: This rule may cause conflicts when used with "ruff format".
+    "ISC001",  # Implicitly concatenate string literals on one line.
+    ]
+
+```
+
+# Other standard linter config
+
+## By linter
+
+### Ruff
+
+```
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.format]
+preview = false
+
+[tool.ruff.lint]
+preview = false
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+# Change to match specific package name:
+known-first-party = ["iris"]
+
+[tool.ruff.lint.per-file-ignores]
+# All test scripts
+
+# Change to match specific package path:
+"lib/iris/tests/*.py" = [
+    # https://docs.astral.sh/ruff/rules/undocumented-public-module/
+    "D100",  # Missing docstring in public module
+    "D205",  # 1 blank line required between summary line and description
+    "D401",  # 1 First line of docstring should be in imperative mood
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+```
+
+### MyPy
+
+TBD
+
+### Numpydoc
+
+```
+[tool.numpydoc_validation]
+exclude = [
+    '\.__eq__$',
+    '\.__ne__$',
+    '\.__repr__$',
+]
+
+```
 
 ***
