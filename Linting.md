@@ -108,7 +108,7 @@ If you consider a rule to not apply for a specific file, or a specific line in a
 
 This can be done on a per file basis, for example in Ruff:
 ```
-# All test scripts
+[tool.ruff.lint.per-file-ignores]
 "cf_units/tests/*.py" = [
      "N999",  # Invalid module name
 ```
