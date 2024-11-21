@@ -17,7 +17,7 @@ The following linting tools categorise their rules, which allows use to easily c
 - [MyPy](https://mypy.readthedocs.io/en/stable/error_code_list.html)
 - [Numpydoc](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks)
 
-We try to apply as many of the rules as possible - both the default one and optional extra ones - then **opt-out** of any specific rules that cannot be applied. Opting-out may be globally agreed for all repositories, or may be repository specific.
+We try to apply as many of the rules as possible - both the default one and optional extra ones - then **opt-out** of any specific rules that cannot be applied. Opt-out reasons that are shared across all our repositories are recorded in [the section below](https://github.com/SciTools/.github/wiki/Linting/_edit#rules-that-we-opt-out-for-all-repositories).
 
 All of this - selecting all rules AND opting-out of specific ones - is achieved via each repository's `pyproject.toml` file, which includes sections to configure each of the above tools.
 
@@ -83,26 +83,6 @@ TBD
 - [`ES01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our docstrings need to be this detailed
 - [`EX01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our docstrings need to be this detailed
 - [`YD01`](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks) - not all our operations are appropriate for mention of yield
-
-## Rules that we opt-out in **some** repositories
-
-_Please summarise any useful team discussions when listing each of these rules._
-
-### Repo-review (SP)
-
-TBD
-
-### Ruff
-
-TBD
-
-### MyPy
-
-TBD
-
-### Numpydoc
-
-TBD
 
 ## Temporary opt-out rules
 
