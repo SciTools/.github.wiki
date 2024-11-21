@@ -33,7 +33,8 @@ All rules are run by default.
 [tool.ruff.lint]
 select = [
     "ALL",
-    # list specific rules to include that is skipped using numpy convention.
+    # Note: the above "ALL" disables conflicting rules; if you want to enable a
+    # specific rule that is skipped then it needs to be explicitly listed below:
     "D212",  # Multi-line docstring summary should start at the first line
 ]
 ```
