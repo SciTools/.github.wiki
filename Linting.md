@@ -103,6 +103,24 @@ ignore = [
     ]
 ```
 
+## Targeted opt-outs
+If you consider a rule to not apply for a specific file, or a specific line in a file, you can usually ignore that rule on a more granular basis rather than opting out completely; this will ensure that any new code added will still have the linting rule applied to it.
+
+This can be done on a per file basis, for example in Ruff:
+```
+# All test scripts
+"cf_units/tests/*.py" = [
+     "N999",  # Invalid module name
+```
+
+With Ruff, this can also be done for specific lines in a file, e.g.:
+```
+@property
+def file_element(self):
+    # noqa D102   # <-- allow undocumented public method
+    return self._file_element
+```
+
 ## Comments
 
 Please use comments to give as much info as possible to your fellow developers. E.g.
