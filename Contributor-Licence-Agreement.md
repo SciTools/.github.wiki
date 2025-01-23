@@ -22,7 +22,7 @@ Log in to: [CLA assistant (cla-assistant.io)](https://cla-assistant.io/), granti
 No GUI-specific instructions are written here as they are bound to change over time. Note that some settings are only available when editing a setup, rather than when initially adding.
 
 We apply the CLA at the organization level - further permissions will be requested to make this work; grant those when requested.
-With this setting, all repos under the organization get monitored in the same way, including new ones added later.
+With this setting, all repos under the organization get monitored in the same way, including new ones added later. **NOTE: to view the existing organization CLA you will need to grant the extra permissions; the button for this is hidden within the menu for setting up a new CLA.**
 
 We use the Share option so that a signature within SciTools also applies to SciTools-incubator etcetera.
 
