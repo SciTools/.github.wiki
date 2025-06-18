@@ -43,3 +43,31 @@ Ensure that any contributing guidelines (e.g. CONTRIBUTING.md etcetera) referenc
 
 Apply a [branch protection rule](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) to prevent merging if the CLA CI has not passed.
 Note that this can only be added if the CLA CI has run in the last week, so you might need to raise a dud PR for quieter repositories.
+
+# Fixing commits not linked to a GitHub account
+
+E.g. a messed up Git Config, or a commit from an email address that has since been closed.
+
+CLA Assistant cannot handle these, so the CI will not pass. Options:
+
+## Amend the commits to have the correct email address
+
+1. Contact the commit author to obtain a valid email address that is linked to their GitHub account.
+1. Make a new pull request that incorporates these commits.
+1. Amend the problem commits. Below is an example using `git filter-branch`, but there are other possible approaches (e.g. `git rebase -i`):
+   ```bash
+   git filter-branch --env-filter '
+   if [ "$GIT_COMMIT" = $COMMIT_ONE ] || [ "$GIT_COMMIT" = $COMMIT_TWO ]; then
+       export GIT_AUTHOR_EMAIL=$NEW_EMAIL
+       export GIT_COMMITTER_EMAIL=$NEW_EMAIL
+   fi
+   ' -- $(git merge-base upstream/main HEAD)..HEAD
+   ```
+   (`$(git merge-base upstream/main HEAD)..HEAD` limits the operation to just those commits on your branch)
+1. `git push origin --force`
+
+## Write it yourself!
+
+**⚠️ IMPORTANT!** If the commit author has not given permission, their contribution cannot be included in Iris. So we cannot 'merge anyway', and we cannot replace the commit email with someone else's address, and we cannot rote-copy their commits.
+
+The only remaining option would be to write our own contribution(s) that deliver the same functionality as the original proposal.
