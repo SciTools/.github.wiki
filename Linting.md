@@ -17,7 +17,7 @@ The following linting tools categorise their rules, which allows use to easily c
 - [MyPy](https://mypy.readthedocs.io/en/stable/error_code_list.html)
 - [Numpydoc](https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks)
 
-We try to apply as many of the rules as possible - both the default one and optional extra ones - then **opt-out** of any specific rules that cannot be applied. Opt-out reasons that are shared across all our repositories are recorded in the [`pyproject.toml` template](#rules-that-we-opt-out-for-all-repositories)(link to be updated after merge).
+We try to apply as many of the rules as possible - both the default one and optional extra ones - then **opt-out** of any specific rules that cannot be applied. Opt-out reasons that are shared across all our repositories are recorded in the [`pyproject.toml` template](https://github.com/SciTools/.github/blob/main/templates/pyproject.toml).
 
 Despite the template, opting-out of specific rules, is still handled on a repo by repo basis, achieved via each repository's `pyproject.toml` file, which includes sections to configure each of the above tools. We expect that some repositories will need to ignore rules that other repositories can be fully compliant with. This content should not be included in the template.
 
